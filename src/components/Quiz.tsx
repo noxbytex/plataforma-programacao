@@ -62,7 +62,7 @@ export default function Quiz({ lessonId, questions, nextLessonId }: { lessonId: 
               );
             })}
             {r && (
-              <p className={`flex items-start gap-2 text-sm ${r.correct ? 'text-pink' : 'text-red-700'}`}>
+              <p className={`flex items-start gap-2 text-sm ${r.correct ? 'text-pink' : 'text-red-300'}`}>
                 {r.correct ? <CheckCircle2 size={16} className="mt-0.5 shrink-0" /> : <XCircle size={16} className="mt-0.5 shrink-0" />}
                 <span>{r.explanation}</span>
               </p>

@@ -2,25 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
-html { background: #fff5f9; }
+:root { color-scheme: dark; }
+html { background: #07040c; }
 body {
   @apply bg-cream text-ink antialiased;
-  background-image: radial-gradient(#ffd3e4 1.6px, transparent 1.6px);
-  background-size: 24px 24px;
+  background-image:
+    radial-gradient(70% 100% at 50% 0%, rgba(139, 61, 240, 0.32), transparent 70%),
+    radial-gradient(#25143f 1.6px, transparent 1.6px);
+  background-size: 100% 70vh, 24px 24px;
+  background-repeat: no-repeat, repeat;
 }
-::selection { background: #f472a6; color: #fff; }
-:focus-visible { outline: 3px solid #d61f69; outline-offset: 2px; }
+::selection { background: #a855f7; color: #fff; }
+:focus-visible { outline: 3px solid #ff4fa3; outline-offset: 2px; }
 
 @layer components {
-  .card { @apply rounded-3xl border-2 border-line bg-white p-5 shadow-[0_4px_0_#f8c8da] sm:p-6; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full bg-pink px-6 py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#9c1048] transition active:translate-y-[2px] active:shadow-[0_2px_0_#9c1048] disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-pink bg-white px-6 py-3 text-sm font-extrabold text-pink transition active:translate-y-[1px] disabled:opacity-50; }
-  .input { @apply w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-base text-ink placeholder:text-ink/40 focus:border-pink focus:outline-none; }
+  .bg-brand { background-image: linear-gradient(135deg, #d6247f, #8b3df0); }
+  .card { @apply rounded-3xl border-2 border-line bg-surface p-5 shadow-[0_4px_0_#3d2266] sm:p-6; }
+  .btn { @apply bg-brand inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#4a1a8a] transition active:translate-y-[2px] active:shadow-[0_2px_0_#4a1a8a] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-pink bg-transparent px-6 py-3 text-sm font-extrabold text-pink transition active:translate-y-[1px] disabled:opacity-50; }
+  .input { @apply w-full rounded-2xl border-2 border-line bg-raised px-4 py-3 text-base text-ink placeholder:text-ink/40 focus:border-pink focus:outline-none; }
   .label { @apply mb-1.5 block text-sm font-bold text-ink/80; }
-  .alert-error { @apply rounded-2xl border-2 border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800; }
-  .alert-ok { @apply rounded-2xl border-2 border-pink-soft bg-raised px-4 py-3 text-sm text-pink-deep; }
-  .code-block { @apply overflow-x-auto rounded-2xl bg-[#3b1530] p-4 font-mono text-sm leading-relaxed text-pink-50; }
+  .alert-error { @apply rounded-2xl border-2 border-red-400/60 bg-red-500/10 px-4 py-3 text-sm text-red-200; }
+  .alert-ok { @apply rounded-2xl border-2 border-violet/60 bg-violet/10 px-4 py-3 text-sm text-pink-deep; }
+  .code-block { @apply overflow-x-auto rounded-2xl border border-line bg-black p-4 font-mono text-sm leading-relaxed text-pink-100; }
 }
 
 @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }

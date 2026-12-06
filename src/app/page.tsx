@@ -28,11 +28,11 @@ export default function Home() {
       </header>
 
       <section className="relative mx-auto max-w-3xl px-4 pb-12 pt-8 text-center sm:pt-14">
-        <Star className="absolute left-6 top-6 fill-pink-soft text-pink-soft" size={18} aria-hidden />
+        <Star className="absolute left-6 top-6 fill-violet text-violet" size={18} aria-hidden />
         <Sparkles className="absolute right-8 top-16 text-pink-soft" size={26} aria-hidden />
-        <Heart className="absolute left-10 top-56 fill-pink-soft text-pink-soft" size={16} aria-hidden />
-        <Bow className="bob mx-auto h-24 w-36 drop-shadow-[0_6px_0_#f8c8da]" />
-        <p className="mt-6 inline-block rounded-full border-2 border-line bg-white px-4 py-1 text-sm font-bold text-pink">60 dias · do zero ao primeiro projeto</p>
+        <Heart className="absolute left-10 top-56 fill-violet text-violet" size={16} aria-hidden />
+        <Bow className="bob mx-auto h-24 w-36 drop-shadow-[0_0_28px_rgba(168,85,247,0.55)]" />
+        <p className="mt-6 inline-block rounded-full border-2 border-line bg-surface px-4 py-1 text-sm font-bold text-pink">60 dias · do zero ao primeiro projeto</p>
         <h1 className="mt-4 text-4xl font-black leading-[1.08] tracking-tight text-ink sm:text-6xl">
           Aprenda a programar, um diazinho de cada vez.
         </h1>
@@ -45,7 +45,7 @@ export default function Home() {
         </div>
 
         <div className="mx-auto mt-12 max-w-sm text-left" aria-label="Exemplo de código">
-          <div className="rounded-3xl border-2 border-line bg-white p-2 shadow-[0_4px_0_#f8c8da]">
+          <div className="rounded-3xl border-2 border-line bg-surface p-2 shadow-[0_4px_0_#3d2266]">
             <div className="flex gap-1.5 px-3 py-2" aria-hidden>
               <span className="h-3 w-3 rounded-full bg-pink-soft" /><span className="h-3 w-3 rounded-full bg-line" /><span className="h-3 w-3 rounded-full bg-line" />
             </div>
@@ -61,7 +61,7 @@ console.log("Oi, " + nome + "!");
         <ol className="mt-5 space-y-3">
           {fases.map((f, i) => (
             <li key={f.t} className="card flex items-center gap-4 !p-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-pink text-lg font-black text-white">{i + 1}</span>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand text-lg font-black text-white">{i + 1}</span>
               <span>
                 <span className="block font-extrabold text-ink">{f.t}</span>
                 <span className="text-sm text-ink/70">{f.d}</span>
@@ -81,7 +81,7 @@ console.log("Oi, " + nome + "!");
         ))}
       </section>
 
-      <footer className="border-t-2 border-line bg-white/70 py-8 text-center text-sm text-ink/60">
+      <footer className="border-t-2 border-line bg-surface/70 py-8 text-center text-sm text-ink/60">
         <Link href="/termos" className="font-bold hover:text-pink">Termos de uso</Link> · <Link href="/privacidade" className="font-bold hover:text-pink">Privacidade</Link>
         <p className="mt-2">Feito com carinho para quem está começando.</p>
       </footer>

@@ -4,12 +4,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: '#fff5f9',
-        ink: '#4a1d3a',
-        surface: '#ffffff',
-        raised: '#ffe8f1',
-        line: '#f8c8da',
-        pink: { DEFAULT: '#d61f69', soft: '#f472a6', deep: '#9c1048' },
+        cream: '#07040c',
+        ink: '#f6ecff',
+        surface: '#130a20',
+        raised: '#22123a',
+        line: '#3d2266',
+        pink: { DEFAULT: '#ff4fa3', soft: '#ff8cc6', deep: '#ffb3da' },
+        violet: { DEFAULT: '#a855f7', deep: '#6d28d9' },
       },
       fontFamily: {
         sans: ['"Nunito Variable"', 'ui-rounded', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
