@@ -30,7 +30,12 @@ export async function getCourseState() {
   const next = state.find((l) => !l.completed) ?? null;
   const unlockedIds = new Set((unlocked.data ?? []).map((u) => u.achievement_id as string));
 
+  const errors = [outline.error, modules.error, progress.error]
+    .filter(Boolean)
+    .map((e) => e!.message);
+
   return {
+    errors,
     user,
     profile: profile.data,
     stats: stats.data,

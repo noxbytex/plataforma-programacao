@@ -16,9 +16,12 @@ export default async function Page() {
       <Nav />
       <main className="mx-auto max-w-3xl space-y-8 px-4 pt-6 pb-28">
         <h1 className="text-3xl font-bold text-ink">Programação do Zero ao Avançado</h1>
-        {s.lessons.length === 0 && <p className="card text-ink/70">As aulas ainda não foram cadastradas no banco. Rode o arquivo de conteúdo (seed) no Supabase.</p>}
-        {s.modules.map((m) => {
-          const ls = s.lessons.filter((l) => l.module_id === m.id);
+        {s.errors.length > 0 && (
+          <p className="alert-error" role="alert">Não foi possível carregar o curso: {s.errors.join(' | ')}</p>
+        )}
+        {s.lessons.length === 0 && s.errors.length === 0 && <p className="card text-ink/70">As aulas ainda não foram cadastradas no banco. Rode o arquivo de conteúdo (seed) no Supabase.</p>}
+        {[...s.modules, ...(s.lessons.some((l) => !s.modules.find((m) => m.id === l.module_id)) ? [{ id: '__outras', title: 'Aulas', order_index: 999 }] : [])].map((m) => {
+          const ls = m.id === '__outras' ? s.lessons.filter((l) => !s.modules.find((x) => x.id === l.module_id)) : s.lessons.filter((l) => l.module_id === m.id);
           if (ls.length === 0) return null;
           return (
             <section key={m.id as string}>
