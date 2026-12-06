@@ -260,12 +260,12 @@ begin
   s.last_lesson_id := p_lesson_id;
 
   -- conquistas
-  if s.completed_lessons >= 1 then v_codes := v_codes || 'primeira_aula'; end if;
-  if s.completed_lessons >= 10 then v_codes := v_codes || 'dez_aulas'; end if;
-  if s.completed_lessons >= 30 then v_codes := v_codes || 'meio_caminho'; end if;
-  if s.completed_lessons >= 60 then v_codes := v_codes || 'formado'; end if;
-  if s.best_streak >= 7 then v_codes := v_codes || 'sequencia_7'; end if;
-  if v_score = 100 then v_codes := v_codes || 'nota_maxima'; end if;
+  if s.completed_lessons >= 1 then v_codes := array_append(v_codes, 'primeira_aula'); end if;
+  if s.completed_lessons >= 10 then v_codes := array_append(v_codes, 'dez_aulas'); end if;
+  if s.completed_lessons >= 30 then v_codes := array_append(v_codes, 'meio_caminho'); end if;
+  if s.completed_lessons >= 60 then v_codes := array_append(v_codes, 'formado'); end if;
+  if s.best_streak >= 7 then v_codes := array_append(v_codes, 'sequencia_7'); end if;
+  if v_score = 100 then v_codes := array_append(v_codes, 'nota_maxima'); end if;
 
   with ins as (
     insert into public.user_achievements (user_id, achievement_id)
