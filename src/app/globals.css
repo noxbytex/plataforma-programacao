@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { background: #000; }
+body { @apply bg-black text-neutral-200 font-sans antialiased; }
+::selection { background: #ff2e93; color: #000; }
+:focus-visible { outline: 2px solid #ff2e93; outline-offset: 2px; }
+
+@layer components {
+  .card { @apply rounded-xl2 border border-line bg-surface p-5 sm:p-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full bg-pink px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-pink-soft disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium text-neutral-200 transition hover:border-pink hover:text-white disabled:opacity-50; }
+  .input { @apply w-full rounded-xl border border-line bg-raised px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:border-pink focus:outline-none; }
+  .label { @apply mb-1.5 block text-sm text-neutral-400; }
+  .alert-error { @apply rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200; }
+  .alert-ok { @apply rounded-xl border border-pink/40 bg-pink/10 px-4 py-3 text-sm text-pink-soft; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
