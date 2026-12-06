@@ -55,7 +55,7 @@ export default function Page() {
         <div>
           <label className="label" htmlFor="nome">Nome de exibição</label>
           <input id="nome" required maxLength={40} autoComplete="nickname" className="input" value={name} onChange={(e) => setName(e.target.value)} />
-          <p className="mt-1 text-xs text-neutral-500">Use um apelido se preferir. Seu e-mail nunca aparece para outros alunos.</p>
+          <p className="mt-1 text-xs text-ink/60">Use um apelido se preferir. Seu e-mail nunca aparece para outros alunos.</p>
         </div>
         <div>
           <label className="label" htmlFor="email">E-mail</label>
@@ -64,18 +64,18 @@ export default function Page() {
         <div>
           <label className="label" htmlFor="senha">Senha</label>
           <input id="senha" type="password" required autoComplete="new-password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
-          <p className="mt-1 text-xs text-neutral-500">Mínimo de 8 caracteres, com letras e números.</p>
+          <p className="mt-1 text-xs text-ink/60">Mínimo de 8 caracteres, com letras e números.</p>
         </div>
         <div>
           <label className="label" htmlFor="confirma">Confirmar senha</label>
           <input id="confirma" type="password" required autoComplete="new-password" className="input" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
         </div>
-        <label className="flex items-start gap-2 text-sm text-neutral-400">
+        <label className="flex items-start gap-2 text-sm text-ink/70">
           <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-1 accent-pink" />
           <span>Li e aceito os <Link href="/termos" target="_blank" className="text-pink hover:underline">termos de uso</Link> e a <Link href="/privacidade" target="_blank" className="text-pink hover:underline">política de privacidade</Link>.</span>
         </label>
         <button className="btn w-full" disabled={loading}>{loading ? 'Criando...' : 'Criar conta'}</button>
-        <p className="text-center text-sm text-neutral-400">Já tem conta? <Link href="/entrar" className="text-pink hover:underline">Entrar</Link></p>
+        <p className="text-center text-sm text-ink/70">Já tem conta? <Link href="/entrar" className="text-pink hover:underline">Entrar</Link></p>
       </form>
     </AuthShell>
   );

@@ -4,16 +4,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        surface: '#0c0c0c',
-        raised: '#141414',
-        line: '#262626',
-        pink: { DEFAULT: '#ff2e93', soft: '#ff6fb5', deep: '#c4146b' },
+        cream: '#fff5f9',
+        ink: '#4a1d3a',
+        surface: '#ffffff',
+        raised: '#ffe8f1',
+        line: '#f8c8da',
+        pink: { DEFAULT: '#d61f69', soft: '#f472a6', deep: '#9c1048' },
       },
       fontFamily: {
-        sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['"Nunito Variable"', 'ui-rounded', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
-      borderRadius: { xl2: '1.25rem' },
     },
   },
   plugins: [],

@@ -14,9 +14,9 @@ export default async function Page() {
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-3xl space-y-8 px-4 py-8">
-        <h1 className="text-3xl font-bold text-white">Programação do Zero ao Avançado</h1>
-        {s.lessons.length === 0 && <p className="card text-neutral-400">As aulas ainda não foram cadastradas no banco. Rode o arquivo de conteúdo (seed) no Supabase.</p>}
+      <main className="mx-auto max-w-3xl space-y-8 px-4 pt-6 pb-28">
+        <h1 className="text-3xl font-bold text-ink">Programação do Zero ao Avançado</h1>
+        {s.lessons.length === 0 && <p className="card text-ink/70">As aulas ainda não foram cadastradas no banco. Rode o arquivo de conteúdo (seed) no Supabase.</p>}
         {s.modules.map((m) => {
           const ls = s.lessons.filter((l) => l.module_id === m.id);
           if (ls.length === 0) return null;
@@ -27,12 +27,12 @@ export default async function Page() {
                 {ls.map((l) => {
                   const inner = (
                     <>
-                      {l.completed ? <CheckCircle2 className="text-pink" size={20} /> : l.unlocked ? <Circle className="text-neutral-500" size={20} /> : <Lock className="text-neutral-600" size={20} />}
+                      {l.completed ? <CheckCircle2 className="text-pink" size={20} /> : l.unlocked ? <Circle className="text-ink/60" size={20} /> : <Lock className="text-ink/40" size={20} />}
                       <span className="flex-1">
-                        <span className="font-mono text-xs text-neutral-500">Dia {String(l.day_number).padStart(2, '0')}</span>
-                        <span className="block text-white">{l.title}</span>
+                        <span className="font-mono text-xs text-ink/60">Dia {String(l.day_number).padStart(2, '0')}</span>
+                        <span className="block text-ink">{l.title}</span>
                       </span>
-                      <span className="text-xs text-neutral-500">{l.completed ? `${l.best_score}%` : `${l.estimated_minutes} min`}</span>
+                      <span className="text-xs text-ink/60">{l.completed ? `${l.best_score}%` : `${l.estimated_minutes} min`}</span>
                     </>
                   );
                   return (

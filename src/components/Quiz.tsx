@@ -41,28 +41,28 @@ export default function Quiz({ lessonId, questions, nextLessonId }: { lessonId: 
   return (
     <section className="card space-y-6" aria-labelledby="quiz-title">
       <div>
-        <h2 id="quiz-title" className="text-xl font-bold text-white">Quiz</h2>
-        <p className="text-sm text-neutral-400">Acerte pelo menos 70% para liberar a próxima aula. Você pode refazer quantas vezes quiser.</p>
+        <h2 id="quiz-title" className="text-xl font-bold text-ink">Quiz</h2>
+        <p className="text-sm text-ink/70">Acerte pelo menos 70% para liberar a próxima aula. Você pode refazer quantas vezes quiser.</p>
       </div>
 
       {questions.map((q, i) => {
         const r = byId.get(q.id);
         return (
           <fieldset key={q.id} className="space-y-2" disabled={!!outcome}>
-            <legend className="mb-2 font-medium text-white">{i + 1}. {q.question}</legend>
+            <legend className="mb-2 font-medium text-ink">{i + 1}. {q.question}</legend>
             {q.options.map((opt, oi) => {
               const chosen = answers[q.id] === oi;
               const isRight = r && r.correct_answer === oi;
               const isWrongChoice = r && chosen && !r.correct;
               return (
-                <label key={oi} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm transition ${isRight ? 'border-pink bg-pink/10' : isWrongChoice ? 'border-red-500/60 bg-red-500/10' : chosen ? 'border-pink/70' : 'border-line hover:border-neutral-600'}`}>
+                <label key={oi} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm transition ${isRight ? 'border-pink bg-pink/10' : isWrongChoice ? 'border-red-500/60 bg-red-500/10' : chosen ? 'border-pink/70' : 'border-line hover:border-pink-soft'}`}>
                   <input type="radio" name={q.id} className="mt-0.5 accent-pink" checked={chosen} onChange={() => setAnswers((a) => ({ ...a, [q.id]: oi }))} />
                   <span>{opt}</span>
                 </label>
               );
             })}
             {r && (
-              <p className={`flex items-start gap-2 text-sm ${r.correct ? 'text-pink-soft' : 'text-red-300'}`}>
+              <p className={`flex items-start gap-2 text-sm ${r.correct ? 'text-pink' : 'text-red-700'}`}>
                 {r.correct ? <CheckCircle2 size={16} className="mt-0.5 shrink-0" /> : <XCircle size={16} className="mt-0.5 shrink-0" />}
                 <span>{r.explanation}</span>
               </p>

@@ -27,8 +27,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <>
         <Nav />
         <main className="mx-auto max-w-xl px-4 py-16 text-center">
-          <h1 className="text-2xl font-bold text-white">Aula bloqueada</h1>
-          <p className="mt-3 text-neutral-400">Conclua a aula anterior com pelo menos 70% no quiz para liberar o Dia {String(exists.day_number).padStart(2, '0')}.</p>
+          <h1 className="text-2xl font-bold text-ink">Aula bloqueada</h1>
+          <p className="mt-3 text-ink/70">Conclua a aula anterior com pelo menos 70% no quiz para liberar o Dia {String(exists.day_number).padStart(2, '0')}.</p>
           <Link href="/curso" className="btn mt-6">Voltar ao curso</Link>
         </main>
       </>
@@ -46,35 +46,35 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-3xl space-y-6 px-4 py-8">
+      <main className="mx-auto max-w-3xl space-y-6 px-4 pt-6 pb-28">
         <div>
           <p className="font-mono text-sm text-pink">Dia {String(lesson.day_number).padStart(2, '0')}</p>
-          <h1 className="mt-1 text-3xl font-bold text-white">{lesson.title}</h1>
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-neutral-500"><Clock size={14} /> cerca de {lesson.estimated_minutes} min</p>
+          <h1 className="mt-1 text-3xl font-bold text-ink">{lesson.title}</h1>
+          <p className="mt-2 flex items-center gap-1.5 text-sm text-ink/60"><Clock size={14} /> cerca de {lesson.estimated_minutes} min</p>
         </div>
 
         {lesson.objectives?.length > 0 && (
           <div className="card">
-            <h2 className="flex items-center gap-2 font-semibold text-white"><Target size={16} className="text-pink" /> O que você vai aprender</h2>
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-neutral-300">{lesson.objectives.map((o: string) => <li key={o}>{o}</li>)}</ul>
+            <h2 className="flex items-center gap-2 font-semibold text-ink"><Target size={16} className="text-pink" /> O que você vai aprender</h2>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-ink/80">{lesson.objectives.map((o: string) => <li key={o}>{o}</li>)}</ul>
           </div>
         )}
 
         {sections.map((sec, i) => (
           <article key={i} className="card">
-            <h2 className="text-xl font-semibold text-white">{sec.title}</h2>
-            <div className="mt-3 space-y-3 leading-relaxed text-neutral-300">
+            <h2 className="text-xl font-semibold text-ink">{sec.title}</h2>
+            <div className="mt-3 space-y-3 leading-relaxed text-ink/80">
               {sec.body.split('\n\n').map((p, j) => <p key={j}>{p}</p>)}
             </div>
-            {sec.code && <pre className="mt-4 overflow-x-auto rounded-xl border border-line bg-black p-4 font-mono text-sm text-neutral-200"><code>{sec.code}</code></pre>}
+            {sec.code && <pre className="mt-4 overflow-x-auto code-block"><code>{sec.code}</code></pre>}
           </article>
         ))}
-        {sections.length === 0 && <p className="card text-neutral-400">O conteúdo desta aula ainda não foi cadastrado.</p>}
+        {sections.length === 0 && <p className="card text-ink/70">O conteúdo desta aula ainda não foi cadastrado.</p>}
 
         {questions && questions.length > 0 ? (
           <Quiz lessonId={lesson.id} questions={questions as { id: string; question: string; options: string[] }[]} nextLessonId={nextId} />
         ) : (
-          <p className="card text-neutral-400">Esta aula ainda não tem quiz.</p>
+          <p className="card text-ink/70">Esta aula ainda não tem quiz.</p>
         )}
       </main>
     </>

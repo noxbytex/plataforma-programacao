@@ -15,12 +15,12 @@ export default async function Page() {
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-md space-y-6 px-4 py-8">
-        <h1 className="text-3xl font-bold text-white">Seu perfil</h1>
+      <main className="mx-auto max-w-md space-y-6 px-4 pt-6 pb-28">
+        <h1 className="text-3xl font-bold text-ink">Seu perfil</h1>
         <div className="card space-y-5">
           <div>
             <p className="label">E-mail (só você vê)</p>
-            <p className="text-white">{user.email}</p>
+            <p className="text-ink">{user.email}</p>
           </div>
           <ProfileForm userId={user.id} name={p?.display_name ?? ''} ranking={p?.ranking_opt_in ?? false} />
         </div>

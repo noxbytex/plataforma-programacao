@@ -28,7 +28,7 @@ export default function ProfileForm({ userId, name, ranking }: { userId: string;
         <label className="label" htmlFor="nome">Nome de exibição</label>
         <input id="nome" className="input" maxLength={40} value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
       </div>
-      <label className="flex items-start gap-2 text-sm text-neutral-400">
+      <label className="flex items-start gap-2 text-sm text-ink/70">
         <input type="checkbox" className="mt-1 accent-pink" checked={rank} onChange={(e) => setRank(e.target.checked)} />
         <span>Aparecer no ranking (mostra só seu nome de exibição e XP). Desativado por padrão.</span>
       </label>

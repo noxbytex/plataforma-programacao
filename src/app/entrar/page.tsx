@@ -45,13 +45,13 @@ function Form() {
         <input id="senha" type="password" required autoComplete="current-password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
       </div>
       <div className="flex items-center justify-between text-sm">
-        <label className="flex items-center gap-2 text-neutral-400">
+        <label className="flex items-center gap-2 text-ink/70">
           <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="accent-pink" /> Manter sessão
         </label>
         <Link href="/recuperar-senha" className="text-pink hover:underline">Esqueci a senha</Link>
       </div>
       <button className="btn w-full" disabled={loading}>{loading ? 'Entrando...' : 'Entrar'}</button>
-      <p className="text-center text-sm text-neutral-400">Ainda não tem conta? <Link href="/cadastro" className="text-pink hover:underline">Criar conta</Link></p>
+      <p className="text-center text-sm text-ink/70">Ainda não tem conta? <Link href="/cadastro" className="text-pink hover:underline">Criar conta</Link></p>
     </form>
   );
 }
