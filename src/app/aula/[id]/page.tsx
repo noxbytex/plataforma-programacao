@@ -3,6 +3,8 @@ import { notFound, redirect } from 'next/navigation';
 import { Clock, Target } from 'lucide-react';
 import Nav from '@/components/Nav';
 import Quiz from '@/components/Quiz';
+import VideoPlayer from '@/components/VideoPlayer';
+import { parseVideo } from '@/lib/video';
 import { createClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -18,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   if (!user) redirect('/entrar');
 
   // RLS só devolve a aula se ela estiver liberada para este aluno.
-  const { data: lesson } = await supabase.from('lessons').select('id, day_number, title, content, objectives, estimated_minutes').eq('id', id).maybeSingle();
+  const { data: lesson } = await supabase.from('lessons').select('id, day_number, title, content, objectives, estimated_minutes, video_url').eq('id', id).maybeSingle();
 
   if (!lesson) {
     const { data: exists } = await supabase.from('lesson_outline').select('day_number, title').eq('id', id).maybeSingle();
@@ -43,6 +45,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const nextId = idx >= 0 ? outline?.[idx + 1]?.id ?? null : null;
   const sections: Section[] = Array.isArray((lesson.content as { sections?: Section[] })?.sections) ? (lesson.content as { sections: Section[] }).sections : [];
 
+  const video = parseVideo(lesson.video_url);
+
   return (
     <>
       <Nav />
@@ -52,6 +56,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <h1 className="mt-1 text-3xl font-bold text-ink">{lesson.title}</h1>
           <p className="mt-2 flex items-center gap-1.5 text-sm text-ink/60"><Clock size={14} /> cerca de {lesson.estimated_minutes} min</p>
         </div>
+
+        {video && <VideoPlayer video={video} title={lesson.title} />}
 
         {lesson.objectives?.length > 0 && (
           <div className="card">
