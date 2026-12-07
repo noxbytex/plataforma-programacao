@@ -24,9 +24,14 @@ body {
   .label { @apply mb-1.5 block text-sm font-bold text-ink/80; }
   .alert-error { @apply rounded-2xl border-2 border-red-400/60 bg-red-500/10 px-4 py-3 text-sm text-red-200; }
   .alert-ok { @apply rounded-2xl border-2 border-violet/60 bg-violet/10 px-4 py-3 text-sm text-pink-deep; }
+  .panel { @apply rounded-3xl border-2 border-violet/50 bg-[#1b0d2e] p-5 sm:p-6; }
+  .pill { @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-violet/50 bg-[#1b0d2e] px-4 py-2 text-sm; }
   .code-block { @apply overflow-x-auto rounded-2xl border border-line bg-black p-4 font-mono text-sm leading-relaxed text-pink-100; }
 }
 
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.float { animation: float 5s ease-in-out infinite; }
+.float-slow { animation: float 7s ease-in-out infinite; }
 @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
 .bob { animation: bob 4s ease-in-out infinite; }
 

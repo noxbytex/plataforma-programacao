@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { Flame, Trophy, Zap, Award, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
+import { Ui } from '@/components/Ui';
 import Nav from '@/components/Nav';
 import { getCourseState } from '@/lib/data';
 
@@ -56,27 +57,27 @@ export default async function Page() {
 
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="card">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-raised"><Zap className="text-pink" size={22} /></span>
+            <Ui name="ic-star" h={44} />
             <p className="mt-3 text-3xl font-bold text-ink">{xp} <span className="text-base font-normal text-ink/60">XP</span></p>
             <p className="text-sm text-ink/70">Nível {level}</p>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-raised"><div className="h-full bg-pink" style={{ width: `${(xpInLevel / 200) * 100}%` }} /></div>
             <p className="mt-1 text-xs text-ink/60">{200 - xpInLevel} XP para o nível {level + 1}</p>
           </div>
           <div className="card">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-raised"><Flame className="text-pink" size={22} /></span>
+            <Ui name="ic-calendar" h={44} />
             <p className="mt-3 text-3xl font-bold text-ink">{s.stats?.current_streak ?? 0} <span className="text-base font-normal text-ink/60">dias</span></p>
             <p className="text-sm text-ink/70">Sequência de estudos</p>
             <p className="mt-3 text-xs text-ink/60">Melhor sequência: {s.stats?.best_streak ?? 0} dias</p>
           </div>
           <div className="card">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-raised"><Trophy className="text-pink" size={22} /></span>
+            <Ui name="ic-trophy" h={44} />
             <p className="mt-3 text-3xl font-bold text-ink">{unlockedAch.length} <span className="text-base font-normal text-ink/60">de {s.achievements.length}</span></p>
             <p className="text-sm text-ink/70">Conquistas desbloqueadas</p>
           </div>
         </section>
 
         <section className="card">
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-ink"><Award size={18} className="text-pink" /> Conquistas</h2>
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-ink"><Ui name="ic-trophy" h={26} /> Conquistas</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {s.achievements.map((a) => (
               <li key={a.id as string} className={`rounded-xl border p-4 ${a.unlocked ? 'border-pink/50 bg-pink/5' : 'border-line opacity-50'}`}>

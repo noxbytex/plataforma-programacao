@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { Heart, Sparkles, Star, Code2, Trophy, BookOpen } from 'lucide-react';
+import { Play, ChevronRight, Copy } from 'lucide-react';
 import Logo from '@/components/Logo';
-import Bow from '@/components/Bow';
+import { Ui } from '@/components/Ui';
+import { HERO_IMAGE } from '@/lib/site';
 
 const fases = [
   { t: 'Primeiros passos', d: 'Como o computador pensa' },
@@ -14,76 +15,122 @@ const fases = [
 ];
 
 const extras = [
-  { Icon: Code2, t: 'Editor no site', d: 'Teste seu código direto no celular.' },
-  { Icon: Trophy, t: 'XP e conquistas', d: 'Suba de nível a cada aula.' },
-  { Icon: BookOpen, t: 'Certificado', d: 'Certificado de conclusão de curso livre.' },
+  { icon: 'feat-editor', t: 'Editor no site', d: 'Teste seu código direto no celular.' },
+  { icon: 'feat-xp', t: 'XP e conquistas', d: 'Suba de nível a cada aula.' },
+  { icon: 'feat-cert', t: 'Certificado', d: 'Certificado de conclusão de curso livre.' },
 ];
 
 export default function Home() {
   return (
-    <main className="overflow-hidden">
-      <header className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
+    <main className="overflow-x-hidden pb-6">
+      <header className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
         <Logo />
-        <Link href="/entrar" className="btn-ghost !px-5 !py-2">Entrar</Link>
+        <Link href="/entrar" className="btn !px-4 !py-2">Entrar <ChevronRight size={16} /></Link>
       </header>
 
-      <section className="relative mx-auto max-w-3xl px-4 pb-12 pt-8 text-center sm:pt-14">
-        <Star className="absolute left-6 top-6 fill-violet text-violet" size={18} aria-hidden />
-        <Sparkles className="absolute right-8 top-16 text-pink-soft" size={26} aria-hidden />
-        <Heart className="absolute left-10 top-56 fill-violet text-violet" size={16} aria-hidden />
-        <Bow className="bob mx-auto h-24 w-36 drop-shadow-[0_0_28px_rgba(168,85,247,0.55)]" />
-        <p className="mt-6 inline-block rounded-full border-2 border-line bg-surface px-4 py-1 text-sm font-bold text-pink">60 dias · do zero ao primeiro projeto</p>
-        <h1 className="mt-4 text-4xl font-black leading-[1.08] tracking-tight text-ink sm:text-6xl">
-          Aprenda a programar, um diazinho de cada vez.
-        </h1>
-        <p className="mx-auto mt-5 max-w-md text-lg text-ink/70">
-          Uma aula curtinha por dia, quiz no final e um editor para testar seu código no próprio celular. Seu progresso fica salvo na sua conta.
-        </p>
-        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <Link href="/cadastro" className="btn w-full max-w-xs text-base sm:w-auto">Começar o Dia 01</Link>
-          <Link href="/entrar" className="btn-ghost w-full max-w-xs text-base sm:w-auto">Já tenho conta</Link>
+      {/* HERO */}
+      <section className="relative mx-auto max-w-3xl px-4 pb-8 pt-4">
+        <Ui name="sparkle-a" h={28} className="float-slow absolute left-3 top-2" />
+        <Ui name="heart-pink" h={30} className="float absolute right-6 top-6" />
+        <Ui name="sparkle-b" h={22} className="float absolute right-16 top-28" />
+
+        <div className="relative mx-auto w-fit">
+          <Ui name="logo" h={150} eager alt="Código do Zero: aprenda, evolua, conquiste!" className="relative z-10 drop-shadow-[0_0_26px_rgba(168,85,247,0.5)]" />
+          <Ui name="bow-purple" h={38} className="float absolute -left-9 top-8 -rotate-12" />
+          <Ui name="heart-pixel-purple" h={30} className="float-slow absolute -right-8 top-24" />
         </div>
 
-        <div className="mx-auto mt-12 max-w-sm text-left" aria-label="Exemplo de código">
-          <div className="rounded-3xl border-2 border-line bg-surface p-2 shadow-[0_4px_0_#3d2266]">
-            <div className="flex gap-1.5 px-3 py-2" aria-hidden>
-              <span className="h-3 w-3 rounded-full bg-pink-soft" /><span className="h-3 w-3 rounded-full bg-line" /><span className="h-3 w-3 rounded-full bg-line" />
-            </div>
-            <pre className="code-block !rounded-2xl">{`let nome = "Ana";
-console.log("Oi, " + nome + "!");
-// Oi, Ana!`}</pre>
+        <div className="mt-6 flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-2 text-sm font-extrabold text-pink">
+              <Ui name="ic-calendar" h={26} /> 60 dias · do zero ao primeiro projeto
+            </p>
+            <h1 className="mt-3 text-[1.9rem] font-black leading-[1.1] tracking-tight text-ink sm:text-5xl">
+              Aprenda a programar, um <span className="text-pink">diazinho</span> de cada vez.
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-ink/75">
+              Uma aula curtinha por dia, quiz no final e um editor para testar seu código no próprio celular. Seu progresso fica salvo na sua conta.
+            </p>
           </div>
+          {HERO_IMAGE && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={HERO_IMAGE} alt="" className="hidden w-40 shrink-0 sm:block" />
+          )}
+        </div>
+
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <Link href="/cadastro" className="btn min-h-[52px] flex-1 text-base sm:flex-none sm:px-8"><Play size={18} className="fill-current" /> Começar o Dia 01</Link>
+          <Link href="/entrar" className="btn-ghost min-h-[52px] flex-1 text-base sm:flex-none sm:px-8">Já tenho conta <ChevronRight size={18} /></Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 pb-12">
-        <h2 className="text-2xl font-black text-ink">Sua jornada em 7 fases</h2>
-        <ol className="mt-5 space-y-3">
-          {fases.map((f, i) => (
-            <li key={f.t} className="card flex items-center gap-4 !p-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand text-lg font-black text-white">{i + 1}</span>
-              <span>
-                <span className="block font-extrabold text-ink">{f.t}</span>
-                <span className="text-sm text-ink/70">{f.d}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
+      {/* JANELA DE CÓDIGO */}
+      <section className="mx-auto max-w-3xl px-4 pb-8" aria-label="Exemplo de código">
+        <div className="overflow-hidden rounded-3xl border-2 border-violet/50 bg-[#10081c]">
+          <div className="flex items-center justify-between border-b border-violet/30 px-4 py-3">
+            <span className="flex gap-1.5" aria-hidden>
+              <span className="h-3 w-3 rounded-full bg-pink" /><span className="h-3 w-3 rounded-full bg-amber-300" /><span className="h-3 w-3 rounded-full bg-violet" />
+            </span>
+            <Copy size={16} className="text-violet" aria-hidden />
+          </div>
+          <pre className="overflow-x-auto px-4 py-4 font-mono text-[12px] leading-7 sm:text-sm">
+            <code>
+              <span className="select-none text-ink/30">1  </span><span className="text-pink">let</span> nome = <span className="text-pink-soft">&quot;Ana&quot;</span>;{'\n'}
+              <span className="select-none text-ink/30">2  </span><span className="text-teal-300">console.log</span>(<span className="text-pink-soft">&quot;Oi, &quot;</span> + nome + <span className="text-pink-soft">&quot;!&quot;</span>); <span className="text-ink/40">{'// Oi, Ana!'}</span>
+            </code>
+          </pre>
+        </div>
       </section>
 
-      <section className="mx-auto grid max-w-3xl gap-3 px-4 pb-16 sm:grid-cols-3">
-        {extras.map(({ Icon, t, d }) => (
-          <div key={t} className="card !p-4">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-raised"><Icon className="text-pink" size={22} /></span>
-            <p className="mt-3 font-extrabold text-ink">{t}</p>
-            <p className="text-sm text-ink/70">{d}</p>
+      {/* JORNADA */}
+      <section className="mx-auto max-w-3xl px-4 pb-8">
+        <div className="panel">
+          <h2 className="flex items-center justify-center gap-2 text-xl font-black text-ink sm:text-2xl">
+            <Ui name="ic-star" h={30} /> Sua jornada em <span className="text-pink">7</span> fases <Ui name="heart-pink" h={22} />
+          </h2>
+          <ol className="relative mt-6 space-y-5 md:grid md:grid-cols-7 md:gap-2 md:space-y-0">
+            <span aria-hidden className="absolute bottom-4 left-[15px] top-4 w-0.5 bg-violet/40 md:hidden" />
+            <span aria-hidden className="absolute left-[7%] right-[7%] top-[15px] hidden h-0.5 bg-violet/40 md:block" />
+            {fases.map((f, i) => (
+              <li key={f.t} className="relative flex items-center gap-4 md:flex-col md:gap-2 md:text-center">
+                <span className="z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-violet bg-[#2a1450] text-sm font-black text-ink">{i + 1}</span>
+                <span className="grid h-12 w-12 shrink-0 place-items-center md:h-14 md:w-14"><Ui name={`fase-${i + 1}`} h={44} /></span>
+                <span className="min-w-0">
+                  <span className="block text-[15px] font-extrabold leading-tight text-ink md:text-xs">{f.t}</span>
+                  <span className="mt-0.5 block text-sm leading-snug text-ink/65 md:text-[11px]">{f.d}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* RECURSOS */}
+      <section className="mx-auto grid max-w-3xl gap-3 px-4 pb-10 sm:grid-cols-3">
+        {extras.map((e) => (
+          <div key={e.t} className="panel flex items-center gap-4 !p-4 sm:flex-col sm:text-center">
+            <span className="grid h-20 w-20 shrink-0 place-items-center"><Ui name={e.icon} h={72} /></span>
+            <div>
+              <p className="text-lg font-black text-ink">{e.t}</p>
+              <p className="mt-0.5 text-sm text-ink/70">{e.d}</p>
+            </div>
           </div>
         ))}
       </section>
 
-      <footer className="border-t-2 border-line bg-surface/70 py-8 text-center text-sm text-ink/60">
-        <Link href="/termos" className="font-bold hover:text-pink">Termos de uso</Link> · <Link href="/privacidade" className="font-bold hover:text-pink">Privacidade</Link>
-        <p className="mt-2">Feito com carinho para quem está começando.</p>
+      {/* RODAPÉ */}
+      <footer className="relative mx-auto max-w-3xl px-4 pb-4 text-center">
+        <div className="flex items-center justify-center gap-3">
+          <Ui name="bow-pixel" h={28} className="float-slow shrink-0" />
+          <span className="pill whitespace-nowrap !px-3 text-[13px] sm:!px-4 sm:text-sm">
+            <Link href="/termos" className="font-bold hover:text-pink">Termos de uso</Link>
+            <span className="text-ink/40">·</span>
+            <Link href="/privacidade" className="font-bold hover:text-pink">Privacidade</Link>
+            <Ui name="heart-mini" h={16} />
+          </span>
+          <Ui name="bow-pixel" h={28} className="float-slow shrink-0" />
+        </div>
+        <p className="pill mt-4 !text-[13px] italic text-pink-soft"><Ui name="heart-mini" h={14} /> Feito com carinho para quem está começando.</p>
       </footer>
     </main>
   );

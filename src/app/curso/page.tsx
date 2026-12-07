@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { Lock, CheckCircle2, Circle } from 'lucide-react';
+import { Circle } from 'lucide-react';
+import { Ui } from '@/components/Ui';
 import Nav from '@/components/Nav';
 import { getCourseState } from '@/lib/data';
 
@@ -30,7 +31,7 @@ export default async function Page() {
                 {ls.map((l) => {
                   const inner = (
                     <>
-                      {l.completed ? <CheckCircle2 className="text-pink" size={20} /> : l.unlocked ? <Circle className="text-ink/60" size={20} /> : <Lock className="text-ink/40" size={20} />}
+                      {l.completed ? <Ui name="ic-check" h={26} /> : l.unlocked ? <Circle className="text-ink/60" size={20} /> : <Ui name="ic-lock" h={26} className="opacity-60" />}
                       <span className="flex-1">
                         <span className="font-mono text-xs text-ink/60">Dia {String(l.day_number).padStart(2, '0')}</span>
                         <span className="block text-ink">{l.title}</span>
