@@ -13,7 +13,7 @@ const config: Config = {
         violet: { DEFAULT: '#a855f7', deep: '#6d28d9' },
       },
       fontFamily: {
-        sans: ['"Nunito Variable"', 'ui-rounded', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['"Inter Variable"', 'ui-rounded', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
     },

@@ -1,7 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Lock, ShieldCheck, ArrowRight } from 'lucide-react';
 import AuthShell from '@/components/AuthShell';
+import Field from '@/components/Field';
+import PasswordStrength from '@/components/PasswordStrength';
 import { createClient } from '@/lib/supabase/client';
 import { authErrorMessage, validPassword } from '@/lib/errors';
 
@@ -27,18 +30,15 @@ export default function Page() {
   }
 
   return (
-    <AuthShell title="Nova senha" subtitle="Escolha uma senha forte que você não usa em outros sites.">
+    <AuthShell title={'Nova\nsenha'} subtitle="Escolha uma senha forte que você não usa em outros sites." art="ic-lock">
       <form onSubmit={submit} className="space-y-4">
         {error && <p className="alert-error" role="alert">{error}</p>}
         <div>
-          <label className="label" htmlFor="senha">Nova senha</label>
-          <input id="senha" type="password" required autoComplete="new-password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <Field id="senha" label="Nova senha" toggle icon={<Lock size={18} />} required autoComplete="new-password" enterKeyHint="next" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <PasswordStrength password={password} />
         </div>
-        <div>
-          <label className="label" htmlFor="confirma">Confirmar nova senha</label>
-          <input id="confirma" type="password" required autoComplete="new-password" className="input" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
-        </div>
-        <button className="btn w-full" disabled={loading}>{loading ? 'Salvando...' : 'Salvar nova senha'}</button>
+        <Field id="confirma" label="Confirmar nova senha" toggle icon={<ShieldCheck size={18} />} required autoComplete="new-password" enterKeyHint="go" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
+        <button className="btn w-full text-base" disabled={loading}>{loading ? 'Salvando...' : <>Salvar nova senha <ArrowRight size={18} /></>}</button>
       </form>
     </AuthShell>
   );

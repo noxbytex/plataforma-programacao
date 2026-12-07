@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/nunito';
+import '@fontsource-variable/inter';
 import './globals.css';
 
 export const metadata: Metadata = {

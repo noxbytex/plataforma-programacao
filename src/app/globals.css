@@ -4,28 +4,36 @@
 
 :root { color-scheme: dark; }
 html { background: #07040c; }
-body {
-  @apply bg-cream text-ink antialiased;
-  background-image:
-    radial-gradient(70% 100% at 50% 0%, rgba(139, 61, 240, 0.32), transparent 70%),
-    radial-gradient(#25143f 1.6px, transparent 1.6px);
-  background-size: 100% 70vh, 24px 24px;
-  background-repeat: no-repeat, repeat;
+body { @apply text-ink antialiased; background: transparent; font-feature-settings: 'cv11', 'ss01'; }
+body::before {
+  content: ''; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 20% 15%, rgba(93, 52, 208, 0.55), transparent 70%),
+    radial-gradient(35% 30% at 85% 25%, rgba(255, 0, 110, 0.32), transparent 70%),
+    radial-gradient(45% 40% at 60% 85%, rgba(168, 85, 247, 0.38), transparent 70%),
+    radial-gradient(30% 30% at 10% 80%, rgba(236, 72, 153, 0.26), transparent 70%);
+  animation: aurora 28s ease-in-out infinite alternate; will-change: transform;
+}
+@keyframes aurora { from { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); } to { transform: translate3d(3%, 3%, 0) rotate(8deg) scale(1.12); } }
+.glow-text {
+  background-image: linear-gradient(100deg, #ffffff 0%, #ffb3da 45%, #c4a1ff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px rgba(255, 79, 163, 0.45));
 }
 ::selection { background: #a855f7; color: #fff; }
 :focus-visible { outline: 3px solid #ff4fa3; outline-offset: 2px; }
 
 @layer components {
   .bg-brand { background-image: linear-gradient(135deg, #d6247f, #8b3df0); }
-  .card { @apply rounded-3xl border-2 border-line bg-surface p-5 shadow-[0_4px_0_#3d2266] sm:p-6; }
-  .btn { @apply bg-brand inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#4a1a8a] transition active:translate-y-[2px] active:shadow-[0_2px_0_#4a1a8a] disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-pink bg-transparent px-6 py-3 text-sm font-extrabold text-pink transition active:translate-y-[1px] disabled:opacity-50; }
-  .input { @apply w-full rounded-2xl border-2 border-line bg-raised px-4 py-3 text-base text-ink placeholder:text-ink/40 focus:border-pink focus:outline-none; }
+  .card { @apply rounded-3xl border border-violet/25 bg-[rgba(36,16,66,0.58)] p-5 shadow-[0_10px_40px_rgba(93,52,208,0.28)] backdrop-blur-xl sm:p-6; }
+  .btn { @apply bg-brand inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#4a1a8a,0_10px_30px_rgba(236,72,153,0.35)] transition active:translate-y-[2px] active:shadow-[0_2px_0_#4a1a8a,0_6px_20px_rgba(236,72,153,0.3)] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-extrabold text-ink backdrop-blur transition hover:border-pink active:translate-y-[1px] disabled:opacity-50; }
+  .input { @apply w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3.5 text-base text-ink placeholder:text-ink/35 transition focus:border-pink focus:outline-none focus:shadow-[0_0_0_4px_rgba(255,79,163,0.18)]; }
   .label { @apply mb-1.5 block text-sm font-bold text-ink/80; }
-  .alert-error { @apply rounded-2xl border-2 border-red-400/60 bg-red-500/10 px-4 py-3 text-sm text-red-200; }
-  .alert-ok { @apply rounded-2xl border-2 border-violet/60 bg-violet/10 px-4 py-3 text-sm text-pink-deep; }
-  .panel { @apply rounded-3xl border-2 border-violet/50 bg-[#1b0d2e] p-5 sm:p-6; }
-  .pill { @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-violet/50 bg-[#1b0d2e] px-4 py-2 text-sm; }
+  .alert-error { @apply rounded-2xl border border-red-400/60 bg-red-500/10 px-4 py-3 text-sm text-red-200; }
+  .alert-ok { @apply rounded-2xl border border-violet/60 bg-violet/15 px-4 py-3 text-sm text-pink-deep; }
+  .panel { @apply rounded-3xl border border-violet/25 bg-[rgba(36,16,66,0.58)] p-5 shadow-[0_10px_40px_rgba(93,52,208,0.28)] backdrop-blur-xl sm:p-6; }
+  .pill { @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm backdrop-blur; }
   .code-block { @apply overflow-x-auto rounded-2xl border border-line bg-black p-4 font-mono text-sm leading-relaxed text-pink-100; }
 }
 

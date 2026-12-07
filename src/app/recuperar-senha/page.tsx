@@ -1,7 +1,9 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import { Mail, ArrowRight, ArrowLeft } from 'lucide-react';
 import AuthShell from '@/components/AuthShell';
+import Field from '@/components/Field';
 import { createClient } from '@/lib/supabase/client';
 import { authErrorMessage } from '@/lib/errors';
 
@@ -24,20 +26,17 @@ export default function Page() {
   }
 
   return (
-    <AuthShell title="Recuperar senha" subtitle="Enviaremos um link para você criar uma nova senha.">
+    <AuthShell title={'Recuperar\nsenha'} subtitle="Enviamos um link para você criar uma nova senha." art="ic-lock">
       {sent ? (
         <p className="alert-ok">Se existir uma conta com esse e-mail, o link já está a caminho. Olhe também o spam.</p>
       ) : (
         <form onSubmit={submit} className="space-y-4">
           {error && <p className="alert-error" role="alert">{error}</p>}
-          <div>
-            <label className="label" htmlFor="email">E-mail</label>
-            <input id="email" type="email" required className="input" value={email} onChange={(e) => setEmail(e.target.value)} />
-          </div>
-          <button className="btn w-full" disabled={loading}>{loading ? 'Enviando...' : 'Enviar link'}</button>
+          <Field id="email" label="E-mail" type="email" icon={<Mail size={18} />} required autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="go" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <button className="btn w-full text-base" disabled={loading}>{loading ? 'Enviando...' : <>Enviar link <ArrowRight size={18} /></>}</button>
         </form>
       )}
-      <p className="mt-4 text-center text-sm"><Link href="/entrar" className="text-pink hover:underline">Voltar ao login</Link></p>
+      <Link href="/entrar" className="mt-4 flex min-h-[44px] items-center justify-center gap-1.5 text-sm font-bold text-pink hover:underline"><ArrowLeft size={16} /> Voltar ao login</Link>
     </AuthShell>
   );
 }
