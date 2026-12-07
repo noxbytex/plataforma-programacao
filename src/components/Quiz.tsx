@@ -41,7 +41,7 @@ export default function Quiz({ lessonId, questions, nextLessonId }: { lessonId: 
   return (
     <section className="card space-y-6" aria-labelledby="quiz-title">
       <div>
-        <h2 id="quiz-title" className="text-xl font-bold text-ink">Quiz</h2>
+        <h2 id="quiz-title" className="text-xl font-bold text-ink">Atividades</h2>
         <p className="text-sm text-ink/70">Acerte pelo menos 70% para liberar a próxima aula. Você pode refazer quantas vezes quiser.</p>
       </div>
 

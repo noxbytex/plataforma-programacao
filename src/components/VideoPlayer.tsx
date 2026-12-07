@@ -5,7 +5,7 @@ import { Ui } from './Ui';
 import type { Video } from '@/lib/video';
 
 /** O vídeo só é carregado quando o aluno toca em assistir (economiza dados e não envia nada ao YouTube antes). */
-export default function VideoPlayer({ video, title }: { video: Video; title: string }) {
+export default function VideoPlayer({ video, title, credit }: { video: Video; title: string; credit?: string | null }) {
   const [on, setOn] = useState(false);
   return (
     <section className="card !p-3 sm:!p-4" aria-label="Vídeo da aula">
@@ -30,6 +30,7 @@ export default function VideoPlayer({ video, title }: { video: Video; title: str
           </button>
         )}
       </div>
+      {credit && <p className="mt-2 text-center text-xs text-ink/60">Vídeo de {credit}</p>}
       <a href={video.link} target="_blank" rel="noopener noreferrer" className="mt-2 flex min-h-[40px] items-center justify-center gap-1.5 text-xs text-ink/55 hover:text-pink">
         Não abriu? Assista no {video.provider === 'youtube' ? 'YouTube' : 'Vimeo'} <ExternalLink size={12} />
       </a>
