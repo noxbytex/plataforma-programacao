@@ -9,10 +9,10 @@ alter table public.lessons drop constraint if exists lessons_video_url_check;
 alter table public.lessons add constraint lessons_video_url_check
   check (video_url is null or video_url ~ '^https://((www|m)\.)?(youtube\.com|youtu\.be|vimeo\.com)/');
 
--- Vídeos do "Curso de JavaScript" do canal Curso em Vídeo (prof. Gustavo Guanabara), gratuito no YouTube.
+-- Vídeos do canal Curso em Vídeo (prof. Gustavo Guanabara), gratuitos no YouTube: Dia 1 do "Curso de Algoritmos"; Dias 2 a 5 do "Curso de JavaScript".
 -- Escolhidos pelo título (não foram assistidos por inteiro): confira se combinam com a sua aula.
 -- Quando você gravar os seus, é só trocar o link com o mesmo comando "update".
-update public.lessons set video_url = 'https://youtu.be/Ptbk2af68e8', video_credit = 'Curso em Vídeo (prof. Gustavo Guanabara)' where day_number = 1;  -- O que o JavaScript é capaz de fazer?
+update public.lessons set video_url = 'https://youtu.be/8mei6uVttho', video_credit = 'Curso em Vídeo (prof. Gustavo Guanabara)' where day_number = 1;  -- Introdução a Algoritmos (Curso de Algoritmos #01, 14 min)
 update public.lessons set video_url = 'https://youtu.be/rUTKomc2gG8', video_credit = 'Curso em Vídeo (prof. Gustavo Guanabara)' where day_number = 2;  -- JavaScript: como chegamos até aqui?
 update public.lessons set video_url = 'https://youtu.be/OmmJBfcMJA8', video_credit = 'Curso em Vídeo (prof. Gustavo Guanabara)' where day_number = 3;  -- Criando o seu primeiro script
 update public.lessons set video_url = 'https://youtu.be/Vbabsye7mWo', video_credit = 'Curso em Vídeo (prof. Gustavo Guanabara)' where day_number = 4;  -- Variáveis e Tipos Primitivos
